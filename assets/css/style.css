@@ -123,3 +123,6 @@ header.site .container{min-height:52px}.logo{font-size:1.3rem}
  .shoe-card img{aspect-ratio:4/3}
  .chip{font-size:.78rem;padding:.3rem .7rem}
 }
+
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.shoe-card{translate:none!important}

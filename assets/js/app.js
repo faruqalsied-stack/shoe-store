@@ -16,7 +16,6 @@ $$('.reveal').forEach(el=>io.observe(el));
 function tilt(el,max){ if(!el)return; el.addEventListener('mousemove',ev=>{const r=el.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*max}deg) rotateX(${-y*max}deg)`}); el.addEventListener('mouseleave',()=>el.style.transform=''); }
 tilt($('#shoeCard'),16); $$('.p-card').forEach(c=>tilt(c,6));
 // parallax عند التمرير
-const stage=$('#shoeCard'); if(stage)addEventListener('scroll',()=>{const y=scrollY; if(y<900)stage.style.translate=`0 ${y*.12}px`},{passive:true});
 // ألوان الإضاءة
 $$('.colorway').forEach(b=>b.onclick=()=>{document.documentElement.style.setProperty('--glow',b.dataset.glow);$$('.colorway').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
 // بحث فوري
