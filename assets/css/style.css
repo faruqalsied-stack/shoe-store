@@ -29,7 +29,7 @@ header.site a{color:#17171d;text-decoration:none}header.site .nav-link{color:#33
 .chip{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:999px;padding:.35rem .9rem;font-size:.85rem;animation:floaty 6s ease-in-out infinite}
 .colorway{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer}.colorway.active{border-color:#fff}
 .scroll-hint{text-align:center;color:#bbb;animation:bounce 1.8s infinite}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
-.marquee{background:linear-gradient(180deg,var(--paper),transparent 18%),var(--grad);margin-top:-2.5rem;position:relative;z-index:2;color:#fff;overflow:hidden;white-space:nowrap;padding:.6rem 0;font-weight:800}
+.marquee{background:linear-gradient(180deg,var(--paper),transparent 18%),var(--grad);margin-top:0;position:relative;z-index:2;clear:both;color:#fff;overflow:hidden;white-space:nowrap;padding:.6rem 0;font-weight:800}
 .marquee div{display:inline-block;animation:marq 22s linear infinite}@keyframes marq{from{transform:translateX(0)}to{transform:translateX(50%)}}
 .benefit{background:#fff;border-radius:18px;padding:1.1rem;height:100%;box-shadow:0 8px 30px rgba(0,0,0,.06);text-align:center}
 .benefit i{font-size:1.8rem;color:var(--accent)}
@@ -99,3 +99,11 @@ header.site .container{min-height:52px}.logo{font-size:1.3rem}
 .search-bar.open{max-height:90px;padding:.6rem 0 .8rem}
 .search-bar .search-wrap{max-width:640px;margin:auto}
 .search-bar input{border:2px solid #e7e0d4;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:.65rem 1.2rem}
+
+/* إصلاح تداخل لوحة العرض والشريط */
+.hero{overflow:hidden}
+.shoe-stage{overflow:hidden;border-radius:28px}
+.ring{max-width:88vw;max-height:88vw;pointer-events:none}
+.marquee{margin-top:0!important}
+#heroCarousel{position:relative;z-index:1}
+@media(max-width:991.98px){.hero{padding-bottom:3rem}.shoe-stage{min-height:300px;margin-top:1rem}}
