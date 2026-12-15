@@ -92,3 +92,10 @@ input,select,textarea,button{font-size:16px} /* يمنع تكبير iOS التل
 [dir=rtl] .menu-drawer{transform:translateX(110%)}.menu-drawer.open{transform:translateX(0)}
 .menu-drawer nav a{color:#17171d;text-decoration:none;font-weight:700;padding:.8rem .6rem;border-radius:12px;min-height:48px;display:flex;align-items:center}
 .menu-drawer nav a:active,.menu-drawer nav a:hover{background:#fff;color:var(--accent)}
+
+header.site .container{min-height:52px}.logo{font-size:1.3rem}
+.header-actions{margin-inline-start:auto;display:flex;align-items:center;gap:.1rem}
+.search-bar{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;background:var(--paper)}
+.search-bar.open{max-height:90px;padding:.6rem 0 .8rem}
+.search-bar .search-wrap{max-width:640px;margin:auto}
+.search-bar input{border:2px solid #e7e0d4;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:.65rem 1.2rem}

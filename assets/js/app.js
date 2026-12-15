@@ -4,6 +4,8 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 // قائمة جانبية للهاتف
 const md=$('#menuDrawer'),mo=$('#menuOverlay');
 function menu(o){if(md)md.classList.toggle('open',o);if(mo)mo.classList.toggle('show',o);document.body.style.overflow=o?'hidden':''}
+const sb=$('#searchBtn'),sbar=$('#searchBar');
+if(sb)sb.onclick=()=>{sbar.classList.toggle('open');if(sbar.classList.contains('open'))setTimeout(()=>$('#searchInput')?.focus(),150)};
 const mb=$('#menuBtn');if(mb)mb.onclick=()=>menu(true);
 const mc=$('#menuClose');if(mc)mc.onclick=()=>menu(false);
 if(mo)mo.onclick=()=>menu(false);
