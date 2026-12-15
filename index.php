@@ -29,8 +29,6 @@ function section_products(string $title,string $where,string $order,$count,$link
 <div class="d-flex gap-2 flex-wrap my-4">
 <a href="products.php" class="btn btn-accent btn-lg">تسوق الآن</a>
 <a href="products.php?offers=1" class="btn btn-outline-light btn-lg rounded-pill">شاهد العروض</a></div>
-<div class="d-flex align-items-center gap-2"><span class="small">إضاءة:</span>
-<?php foreach(['#e63329','#ff7a1a','#0ea5e9','#8b5cf6','#16a34a'] as $i=>$g): ?><button class="colorway <?=$i===0?'active':''?>" data-glow="<?=$g?>" style="background:<?=$g?>"></button><?php endforeach; ?></div>
 <div class="row text-center mt-5 g-2">
 <div class="col-4"><div class="fs-3 fw-bold">+<?=qv("SELECT COUNT(*) FROM products WHERE visible=1")?></div><small>منتج</small></div>
 <div class="col-4"><div class="fs-3 fw-bold">+<?=qv("SELECT COUNT(*) FROM cities WHERE visible=1")?></div><small>مدينة توصيل</small></div>

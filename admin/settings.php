@@ -13,7 +13,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    redirect('settings.php'); }
  $text=['store_name','store_desc','currency','phone','email','address','hours','whatsapp','facebook','instagram','tiktok','telegram_link',
  'topbar_text','payment_methods','min_order','notify_email','notify_whatsapp','seo_title','seo_desc','seo_keywords','og_image',
- 'ga_id','meta_pixel','custom_head','popup_title','popup_text','popup_coupon','popup_delay','maintenance_msg','return_days','sec_count'];
+ 'ga_id','meta_pixel','custom_head','popup_title','popup_text','popup_coupon','popup_delay','maintenance_msg','return_days','sec_count','theme_preset','glow_color'];
  foreach($text as $k) if(isset($_POST[$k])) set_setting($k,trim($_POST[$k]));
  $checks=['topbar_show','sec_categories','sec_featured','sec_new','sec_bestsellers','sec_offers','sec_banners','sec_brands',
  'sec_testimonials','sec_why','cod_enabled','force_account','prices_include_delivery','sound_alert','notify_email_on','notify_whatsapp_on','popup_on','maintenance'];
@@ -36,6 +36,26 @@ $inp('store_desc','وصف المتجر','col-md-8'); $inp('address','العنو�
 <div class="col-md-4"><label class="form-label">الشعار (رفع)</label><input type="file" name="logo_file" class="form-control" accept="image/*">
 <?php if(setting('logo')): ?><img src="<?=e(img_url(setting('logo')))?>" height="44" class="mt-2"><?php endif; ?></div>
 <?php $inp('logo','أو رابط الشعار (فارغ=إزالة)','col-md-4'); ?>
+</div></div>
+<div class="bg-white rounded-4 p-4 mb-3"><h4>ألوان الخلفية والإضاءة</h4>
+<p class="text-muted">خلفية موحّدة للترويسة وجميع أقسام الصفحات. اختر مزيج الألوان ولون الإضاءة، ويُطبّق على المتجر فور الحفظ.</p>
+<div class="row g-3">
+<?php $presets=['paper'=>['ورقي فاتح','#f7f5f1','#e63329'],'dark'=>['داكن سينمائي','#0b0b10','#e63329'],'sand'=>['رملي','#f3ead9','#b45309'],'mint'=>['نعناعي','#eef7f2','#059669'],'sky'=>['سماوي','#eef4fb','#2563eb'],'rose'=>['وردي','#fbf0f2','#e11d48'],'violet'=>['بنفسجي','#f3f0fb','#7c3aed'],'graphite'=>['غرافيت ذهبي','#1c1c22','#f59e0b']];
+foreach($presets as $k=>$v): ?>
+<div class="col-6 col-md-3"><label class="d-block border rounded-4 p-3 h-100" style="cursor:pointer;background:<?=$v[1]?>">
+<input type="radio" name="theme_preset" value="<?=$k?>" <?=setting('theme_preset','paper')===$k?'checked':''?>>
+<span class="d-inline-block rounded-circle ms-1" style="width:22px;height:22px;background:<?=$v[2]?>;vertical-align:middle"></span>
+<b style="color:<?=in_array($k,['dark','graphite'])?'#fff':'#222'?>"><?=$v[0]?></b></label></div>
+<?php endforeach; ?>
+<div class="col-md-6"><label class="form-label">لون الإضاءة (توهّج لوحة العرض والدوائر)</label>
+<div class="d-flex gap-2 align-items-center flex-wrap">
+<?php foreach(['#e63329','#ff7a1a','#0ea5e9','#8b5cf6','#16a34a','#eab308','#ec4899'] as $g): ?>
+<label style="cursor:pointer"><input type="radio" name="glow_color" value="<?=$g?>" class="d-none" <?=setting('glow_color','#e63329')===$g?'checked':''?> onclick="document.getElementById('glowCustom').value='<?=$g?>'">
+<span class="d-inline-block rounded-circle border border-2" style="width:34px;height:34px;background:<?=$g?>"></span></label>
+<?php endforeach; ?>
+<input type="color" id="glowCustom" class="form-control form-control-color" value="<?=e(setting('glow_color','#e63329'))?>" onchange="document.querySelectorAll('input[name=glow_color]').forEach(r=>r.checked=false);let h=document.getElementById('glowHidden');h.name='glow_color';h.value=this.value">
+<input type="hidden" id="glowHidden" value="">
+</div><small class="text-muted">اختر لوناً جاهزاً أو لوناً مخصصاً من المنتقي، ثم احفظ.</small></div>
 </div></div>
 <div class="bg-white rounded-4 p-4 mb-3"><h4>روابط التواصل</h4><div class="row g-3">
 <?php $inp('whatsapp','واتساب (دولي بلا +)'); $inp('facebook','فيسبوك'); $inp('instagram','إنستغرام'); $inp('tiktok','تيك توك'); $inp('telegram_link','تيليجرام'); ?>

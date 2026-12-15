@@ -109,7 +109,7 @@ function default_settings(): array { return [
     'facebook'=>'','instagram'=>'','tiktok'=>'','telegram_link'=>'','maps_link'=>'','public_url'=>'',
     'topbar_show'=>'1','topbar_text'=>'توصيل سريع لكل المدن الليبية — شحن مجاني فوق {free_shipping} — الدفع عند الاستلام في {store}',
     'free_shipping_over'=>'500','delivery_enabled'=>'1','default_fee'=>'20','return_days'=>'14',
-    'sec_categories'=>'1','sec_featured'=>'1','sec_new'=>'1','sec_bestsellers'=>'1','sec_offers'=>'1','sec_banners'=>'1','sec_brands'=>'1','sec_testimonials'=>'1','sec_why'=>'1','sec_count'=>'8',
+    'sec_categories'=>'1','sec_featured'=>'1','sec_new'=>'1','sec_bestsellers'=>'1','sec_offers'=>'1','sec_banners'=>'1','sec_brands'=>'1','sec_testimonials'=>'1','sec_why'=>'1','sec_count'=>'8','theme_preset'=>'paper','glow_color'=>'#e63329',
     'cod_enabled'=>'1','payment_methods'=>"حوالة مصرفية\nبطاقة مصرفية / تداول / سداد",'force_account'=>'0','prices_include_delivery'=>'0','min_order'=>'0',
     'sound_alert'=>'1','notify_email'=>'','notify_email_on'=>'0','notify_whatsapp'=>'','notify_whatsapp_on'=>'0','callmebot_key'=>'',
     'seo_title'=>'الخطوة — متجر أحذية','seo_desc'=>'أحذية رياضية وكلاسيكية مع توصيل لكل المدن والدفع عند الاستلام','seo_keywords'=>'أحذية,سنيكرز,رياضي,كلاسيك','og_image'=>'',

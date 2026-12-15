@@ -16,6 +16,11 @@ $topbar = str_replace(['{free_shipping}','{store}'],[money(setting('free_shippin
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link href="<?=url('assets/css/style.css')?>" rel="stylesheet">
+<?php
+$themes=['paper'=>['#f7f5f1','#14141c','#e63329','#ff7a1a'],'dark'=>['#0b0b10','#f7f5f1','#e63329','#ff7a1a'],'sand'=>['#f3ead9','#2a2118','#b45309','#f59e0b'],'mint'=>['#eef7f2','#12332a','#059669','#34d399'],'sky'=>['#eef4fb','#12263d','#2563eb','#38bdf8'],'rose'=>['#fbf0f2','#3d1220','#e11d48','#fb7185'],'violet'=>['#f3f0fb','#24123d','#7c3aed','#c084fc'],'graphite'=>['#1c1c22','#f2f2f5','#f59e0b','#fbbf24']];
+$th=$themes[setting('theme_preset','paper')]??$themes['paper']; $glow=setting('glow_color','#e63329'); ?>
+<style>:root{--paper:<?=$th[0]?>;--ink:<?=$th[1]?>;--accent:<?=$th[2]?>;--accent2:<?=$th[3]?>;--glow:<?=e($glow)?>}</style>
+
 <?php if(setting('ga_id')): ?><script async src="https://www.googletagmanager.com/gtag/js?id=<?=e(setting('ga_id'))?>"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<?=e(setting('ga_id'))?>')</script><?php endif; ?>
 <?php if(setting('meta_pixel')): ?><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<?=e(setting('meta_pixel'))?>');fbq('track','PageView')</script><?php endif; ?>
 <?php if(setting('tiktok_pixel')): ?><script>!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.load=function(id){var s=d.createElement('script');s.async=!0;s.src='https://analytics.tiktok.com/i18n/pixel/events.js?sdkid='+id;d.head.appendChild(s)};ttq.load('<?=e(setting('tiktok_pixel'))?>');ttq.page()}(window,document,'ttq')</script><?php endif; ?>
