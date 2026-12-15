@@ -137,4 +137,4 @@ body,header.site,.topbar,.hero,.intro,.collections,main,section{background:var(-
 .marquee{background:linear-gradient(90deg,var(--accent),var(--accent2))}
 .btn-accent{background:linear-gradient(90deg,var(--accent),var(--accent2))!important;border:0;color:#fff}
 .grad-text{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-footer{background:var(--paper)!important;color:var(--ink)}footer a{color:var(--ink)}
+footer.site{background:#0b0b10!important;color:#ccc!important}footer.site a{color:#ccc!important}
