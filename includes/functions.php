@@ -57,7 +57,7 @@ function base(): string { // مسار نسبي من جذر المشروع حسب
     return str_repeat('../',$depth);
 }
 function url(string $p=''): string { return base().$p; }
-function img_url(?string $p): string { if(!$p) return url('assets/img/shoe1.svg'); if(preg_match('#^https?://#',$p)) return $p; return url($p); }
+function img_url(?string $p): string { if(!$p) return url('assets/img/shoe1.jpg'); if(preg_match('#^https?://#',$p)) return $p; return url($p); }
 
 function csrf(): string { if(empty($_SESSION['csrf'])) $_SESSION['csrf']=bin2hex(random_bytes(16)); return $_SESSION['csrf']; }
 function csrf_field(): string { return '<input type="hidden" name="_csrf" value="'.csrf().'">'; }

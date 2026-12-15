@@ -57,23 +57,23 @@ function seed_demo(PDO $pdo, string $adminUser, string $adminPass, string $contr
     foreach ([['رجالي','men'],['نسائي','women'],['رياضي','sport'],['أطفال','kids'],['كلاسيك','classic']] as $i=>$c)
         $cats[$c[1]] = $ins("INSERT INTO categories(name,slug,description,sort_order,visible) VALUES(?,?,?,?,1)", [$c[0],$c[1],'تشكيلة '.$c[0].' (بيانات تجريبية)',$i]);
     $brands = [];
-    foreach (['StepPro','UrbanWalk','FlexRun','ClassicLine'] as $i=>$b)
+    foreach (['On Running','Nike','Adidas','New Balance','Puma','Asics','Hoka','Skechers'] as $i=>$b)
         $brands[] = $ins("INSERT INTO brands(name,slug,sort_order,visible) VALUES(?,?,?,1)", [$b, strtolower($b), $i]);
     // 12 منتجاً تجريبياً
     $demo = [
-        ['حذاء جري إير فليكس','sport',349,449,1,1],['سنيكرز أوربان أبيض','men',299,0,1,0],
-        ['حذاء كلاسيك جلد بني','classic',459,549,0,0],['حذاء نسائي خفيف روز','women',279,349,1,1],
-        ['حذاء كرة قدم برو','sport',399,0,0,1],['حذاء أطفال ملون','kids',149,199,0,1],
-        ['بوت رجالي شتوي','men',499,599,1,0],['حذاء نسائي كعب مريح','women',329,0,0,0],
-        ['حذاء تدريب كروس فيت','sport',319,399,0,0],['لوفر كلاسيك أسود','classic',389,0,1,0],
-        ['سنيكرز أطفال مضيء','kids',169,219,0,1],['حذاء مشي يومي رمادي','men',249,299,0,0],
+        ['On Running Cloudtilt','sport',349,449,1,1],['On Running Cloudmonster','men',299,0,1,0],
+        ['Nike Running أبيض','classic',459,549,0,0],['Adidas Run 70s','women',279,349,1,1],
+        ['New Balance سنيكرز','sport',399,0,0,1],['Puma Running','kids',149,199,0,1],
+        ['Asics GT-2160','men',499,599,1,0],['Hoka Running','women',329,0,0,0],
+        ['Skechers مريح','sport',319,399,0,0],['سنيكرز نسائي عصري','classic',389,0,1,0],
+        ['سنيكرز أطفال ملون','kids',169,219,0,1],['حذاء كلاسيك جلد','men',249,299,0,0],
     ];
     $colors = ['أسود','أبيض','أحمر'];
     foreach ($demo as $i=>$d) {
-        $img = 'assets/img/shoe'.($i+1).'.svg';
+        $img = 'assets/img/shoe'.($i+1).'.jpg';
         $pid = $ins("INSERT INTO products(name,slug,short_desc,description,specs,category_id,brand_id,sku,price,old_price,stock,cost,image,visible,featured,is_new,sort_order,rating,rating_count,sales,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?,?,?,?,?)",
             [$d[0],'shoe-'.($i+1),'حذاء مريح بخامات عالية الجودة (منتج تجريبي)','وصف تفصيلي تجريبي: نعل مرن، بطانة مريحة، مناسب للاستخدام اليومي. استبدل هذا النص بوصف منتجك الحقيقي من لوحة الأدمن.',
-             "الخامة: شبك وجلد صناعي\nالنعل: EVA مرن\nالاستخدام: يومي ورياضي", $cats[$d[1]], $brands[$i%4], 'SH-'.(1001+$i), $d[2], $d[3], 60, round($d[2]*0.55), $img, $d[4], $d[5], $i, 4.5+($i%5)*0.1, 12+$i*3, 40-$i*2, $now]);
+             "الخامة: شبك وجلد صناعي\nالنعل: EVA مرن\nالاستخدام: يومي ورياضي", $cats[$d[1]], $brands[$i%8], 'SH-'.(1001+$i), $d[2], $d[3], 60, round($d[2]*0.55), $img, $d[4], $d[5], $i, 4.5+($i%5)*0.1, 12+$i*3, 40-$i*2, $now]);
         $sizes = $d[1]==='kids' ? [28,29,30,31,32,33] : [40,41,42,43,44,45];
         foreach ($sizes as $s) foreach (array_slice($colors,0,2) as $c)
             $ins("INSERT INTO variants(product_id,size,color,stock,price,sku) VALUES(?,?,?,?,0,?)", [$pid,(string)$s,$c,($s+$i)%7+1,'SH-'.(1001+$i).'-'.$s]);
@@ -83,11 +83,11 @@ function seed_demo(PDO $pdo, string $adminUser, string $adminPass, string $contr
     $cities = [['طرابلس',10],['بنغازي',25],['مصراتة',20],['الزاوية',15],['زليتن',18],['الخمس',15],['سبها',35],['البيضاء',30],['طبرق',40],['درنة',35],['أجدابيا',30],['سرت',25],['غريان',15],['ترهونة',15],['بني وليد',20],['نالوت',20],['يفرن',18],['جادو',18],['الزنتان',20],['رقدالين',25],['زوارة',20],['صبراتة',18],['صرمان',18],['قصر بن غشير',20],['المرج',28],['الكفرة',45]];
     foreach ($cities as $i=>$c) $ins("INSERT INTO cities(name,fee,duration,sort_order,visible) VALUES(?,?,?, ?,1)", [$c[0],$c[1], $c[1]<=15?'24-48 ساعة':'2-4 أيام', $i]);
     // شرائح وبنرات
-    foreach ([['تشكيلة 2026 وصلت','أحذية رياضية وكلاسيكية بألوان جديدة','تسوق الآن','products.php','assets/img/shoe1.svg'],
-              ['عروض حتى 25%','خصومات على مختارات الموسم لفترة محدودة','شاهد العروض','products.php?offers=1','assets/img/shoe4.svg'],
-              ['الدفع عند الاستلام','اطلب الآن وادفع عند وصول طلبك لباب البيت','اطلب الآن','products.php','assets/img/shoe7.svg']] as $i=>$s)
+    foreach ([['تشكيلة 2026 وصلت','أحذية رياضية وكلاسيكية بألوان جديدة','تسوق الآن','products.php','assets/img/shoe1.jpg'],
+              ['عروض حتى 25%','خصومات على مختارات الموسم لفترة محدودة','شاهد العروض','products.php?offers=1','assets/img/shoe4.jpg'],
+              ['الدفع عند الاستلام','اطلب الآن وادفع عند وصول طلبك لباب البيت','اطلب الآن','products.php','assets/img/shoe7.jpg']] as $i=>$s)
         $ins("INSERT INTO hero_slides(title,subtitle,btn_text,btn_link,image,sort_order,visible) VALUES(?,?,?,?,?,?,1)", [...$s,$i]);
-    $ins("INSERT INTO banners(title,subtitle,btn_text,btn_link,image,sort_order,visible) VALUES(?,?,?,?,?,0,1)", ['خصم إضافي عند الدفع عند الاستلام','توصيل سريع داخل طرابلس خلال 24-48 ساعة','تسوق الآن','products.php','assets/img/shoe2.svg']);
+    $ins("INSERT INTO banners(title,subtitle,btn_text,btn_link,image,sort_order,visible) VALUES(?,?,?,?,?,0,1)", ['خصم إضافي عند الدفع عند الاستلام','توصيل سريع داخل طرابلس خلال 24-48 ساعة','تسوق الآن','products.php','assets/img/shoe2.jpg']);
     $ins("INSERT INTO coupons(code,type,value,min_order,max_uses,active) VALUES('STEP10','percent',10,0,0,1)", []);
     foreach ([['أحمد (تجريبي)','الحذاء مريح والتوصيل وصل بسرعة، تجربة ممتازة.'],['سارة (تجريبي)','المقاسات مضبوطة والجودة أفضل مما توقعت.'],['محمد (تجريبي)','تعامل راقٍ وتبديل المقاس كان سهلاً.']] as $i=>$t)
         $ins("INSERT INTO testimonials(name,text,rating,sort_order,visible) VALUES(?,?,5,?,1)", [$t[0],$t[1],$i]);
