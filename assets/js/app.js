@@ -2,8 +2,6 @@
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 // وضع ليلي
-if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark');
-const dt=$('#darkToggle'); if(dt)dt.onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light')};
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 $$('.reveal').forEach(el=>io.observe(el));

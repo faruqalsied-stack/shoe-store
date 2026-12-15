@@ -24,16 +24,17 @@ $topbar = str_replace(['{free_shipping}','{store}'],[money(setting('free_shippin
 <?php if(setting('topbar_show')==='1'): ?><div class="topbar"><?=e($topbar)?></div><?php endif; ?>
 <header class="site"><div class="container d-flex align-items-center gap-2 py-2 flex-wrap">
 <a class="logo" href="<?=url('index.php')?>"><?php if(setting('logo')): ?><img src="<?=e(img_url(setting('logo')))?>" height="40" alt=""><?php endif; ?> <?=e(setting('store_name'))?><span>.</span></a>
-<nav class="d-none d-lg-flex gap-3 mx-3">
-<a class="nav-link" href="<?=url('products.php')?>">كل المنتجات</a>
+<nav class="d-flex gap-3 mx-3 flex-wrap main-nav">
+<a class="nav-link" href="<?=url('index.php')?>">الرئيسية</a>
+<a class="nav-link" href="<?=url('products.php')?>">جميع المنتجات</a>
 <a class="nav-link" href="<?=url('brands.php')?>">الماركات</a>
 <?php foreach(array_slice($cats,0,5) as $c): ?><a class="nav-link" href="<?=url('products.php?cat='.e($c['slug']))?>"><?=e($c['name'])?></a><?php endforeach; ?>
+<a class="nav-link" href="<?=url('about.php')?>">من نحن</a>
 <a class="nav-link" href="<?=url('track.php')?>">تتبع طلبك</a>
 </nav>
 <div class="search-wrap flex-grow-1" style="max-width:320px">
 <form action="<?=url('products.php')?>" method="get"><input id="searchInput" data-api="<?=url('search-api.php')?>" name="q" class="form-control rounded-pill" placeholder="ابحث عن حذاء…" autocomplete="off"></form>
 <div id="searchResults" class="search-results"></div></div>
-<button class="icon-btn" id="darkToggle" title="الوضع الليلي"><i class="bi bi-moon-stars"></i></button>
 <a class="icon-btn" href="<?=url('wishlist.php')?>" title="المفضلة"><i class="bi bi-heart"></i><span class="badge wish-count"><?=count(wishlist_ids())?></span></a>
 <a class="icon-btn" href="<?=url('account.php')?>" title="حسابي"><i class="bi bi-person"></i></a>
 <button class="icon-btn" data-open-cart title="السلة"><i class="bi bi-bag"></i><span class="badge cart-count"><?=cart_count()?></span></button>
