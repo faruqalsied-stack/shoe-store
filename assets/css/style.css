@@ -87,3 +87,8 @@ input,select,textarea,button{font-size:16px} /* يمنع تكبير iOS التل
 @media(min-width:576px) and (max-width:991.98px){.hero h1{font-size:3.2rem}.p-card img{height:190px}}
 @media(min-width:1400px){.container{max-width:1320px}}
 @media(hover:none){.p-card:hover,.col-card:hover img{transform:none}}
+
+.menu-drawer{position:fixed;top:0;inset-inline-start:0;height:100dvh;width:min(320px,85vw);background:var(--paper);color:#17171d;z-index:1075;transform:translateX(110%);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 60px rgba(0,0,0,.3);overflow-y:auto}
+[dir=rtl] .menu-drawer{transform:translateX(110%)}.menu-drawer.open{transform:translateX(0)}
+.menu-drawer nav a{color:#17171d;text-decoration:none;font-weight:700;padding:.8rem .6rem;border-radius:12px;min-height:48px;display:flex;align-items:center}
+.menu-drawer nav a:active,.menu-drawer nav a:hover{background:#fff;color:var(--accent)}

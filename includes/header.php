@@ -24,7 +24,8 @@ $topbar = str_replace(['{free_shipping}','{store}'],[money(setting('free_shippin
 <?php if(setting('topbar_show')==='1'): ?><div class="topbar"><?=e($topbar)?></div><?php endif; ?>
 <header class="site"><div class="container d-flex align-items-center gap-2 py-2 flex-wrap">
 <a class="logo" href="<?=url('index.php')?>"><?php if(setting('logo')): ?><img src="<?=e(img_url(setting('logo')))?>" height="40" alt=""><?php endif; ?> <?=e(setting('store_name'))?><span>.</span></a>
-<nav class="d-flex gap-3 mx-3 flex-wrap main-nav">
+<button class="icon-btn d-lg-none" id="menuBtn" title="القائمة" aria-label="القائمة"><i class="bi bi-list"></i></button>
+<nav class="d-none d-lg-flex gap-3 mx-3 flex-wrap main-nav">
 <a class="nav-link" href="<?=url('index.php')?>">الرئيسية</a>
 <a class="nav-link" href="<?=url('products.php')?>">جميع المنتجات</a>
 <a class="nav-link" href="<?=url('brands.php')?>">الماركات</a>
@@ -39,4 +40,18 @@ $topbar = str_replace(['{free_shipping}','{store}'],[money(setting('free_shippin
 <a class="icon-btn" href="<?=url('account.php')?>" title="حسابي"><i class="bi bi-person"></i></a>
 <button class="icon-btn" data-open-cart title="السلة"><i class="bi bi-bag"></i><span class="badge cart-count"><?=cart_count()?></span></button>
 </div></header>
+<div class="drawer-overlay" id="menuOverlay"></div>
+<aside class="menu-drawer" id="menuDrawer">
+<div class="d-flex justify-content-between align-items-center p-3 border-bottom"><b><?=e(setting('store_name'))?></b><button class="icon-btn" id="menuClose" aria-label="إغلاق"><i class="bi bi-x-lg"></i></button></div>
+<nav class="p-3 d-flex flex-column gap-1">
+<a href="<?=url('index.php')?>">🏠 الرئيسية</a>
+<a href="<?=url('products.php')?>">👟 جميع المنتجات</a>
+<a href="<?=url('brands.php')?>">🏷️ الماركات</a>
+<?php foreach($cats as $c): ?><a href="<?=url('products.php?cat='.e($c['slug']))?>">• <?=e($c['name'])?></a><?php endforeach; ?>
+<a href="<?=url('wishlist.php')?>">❤️ المفضلة</a>
+<a href="<?=url('account.php')?>">👤 حسابي</a>
+<a href="<?=url('track.php')?>">📦 تتبع طلبك</a>
+<a href="<?=url('about.php')?>">ℹ️ من نحن</a>
+</nav></aside>
+
 <main>

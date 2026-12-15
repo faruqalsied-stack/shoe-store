@@ -1,7 +1,12 @@
 // هوية متجر الأحذية: 3D tilt, parallax, reveal, بحث فوري, درج سلة, مقاسات
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-// وضع ليلي
+// قائمة جانبية للهاتف
+const md=$('#menuDrawer'),mo=$('#menuOverlay');
+function menu(o){if(md)md.classList.toggle('open',o);if(mo)mo.classList.toggle('show',o);document.body.style.overflow=o?'hidden':''}
+const mb=$('#menuBtn');if(mb)mb.onclick=()=>menu(true);
+const mc=$('#menuClose');if(mc)mc.onclick=()=>menu(false);
+if(mo)mo.onclick=()=>menu(false);
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 $$('.reveal').forEach(el=>io.observe(el));
