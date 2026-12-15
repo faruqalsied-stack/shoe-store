@@ -3,7 +3,8 @@
 declare(strict_types=1);
 define('ROOT', dirname(__DIR__));
 if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params(['httponly'=>true,'samesite'=>'Lax','secure'=>(!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS']!=='off')]);
+    $https=(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off')||(($_SERVER['HTTP_X_FORWARDED_PROTO']??'')==='https');
+    session_set_cookie_params(['lifetime'=>86400,'path'=>'/','httponly'=>true,'samesite'=>'Lax','secure'=>$https]);
     session_start();
 }
 require_once ROOT . '/includes/schema.php';
@@ -60,7 +61,7 @@ function img_url(?string $p): string { if(!$p) return url('assets/img/shoe1.svg'
 
 function csrf(): string { if(empty($_SESSION['csrf'])) $_SESSION['csrf']=bin2hex(random_bytes(16)); return $_SESSION['csrf']; }
 function csrf_field(): string { return '<input type="hidden" name="_csrf" value="'.csrf().'">'; }
-function check_csrf(): void { if($_SERVER['REQUEST_METHOD']==='POST' && !hash_equals($_SESSION['csrf']??'',$_POST['_csrf']??'')) { http_response_code(419); exit('انتهت صلاحية النموذج، أعد المحاولة'); } }
+function check_csrf(): void { if($_SERVER['REQUEST_METHOD']==='POST' && !hash_equals($_SESSION['csrf']??'',$_POST['_csrf']??'')) { $_SESSION['csrf']=bin2hex(random_bytes(16)); $back=$_SERVER['HTTP_REFERER']??($_SERVER['REQUEST_URI']??'/'); header('Location: '.$back); exit; } }
 function flash(string $msg,string $type='success'): void { $_SESSION['flash'][]=[$type,$msg]; }
 function flashes(): string { $h=''; foreach($_SESSION['flash']??[] as $f) $h.='<div class="alert alert-'.e($f[0]).' py-2">'.e($f[1]).'</div>'; unset($_SESSION['flash']); return $h; }
 function redirect(string $to): void { header('Location: '.$to); exit; }

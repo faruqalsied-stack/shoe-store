@@ -69,3 +69,21 @@ footer.site{background:var(--ink);color:#ccc;padding:3.5rem 0 1.5rem;margin-top:
 .stat-card{background:#fff;border-radius:18px;padding:1.2rem;box-shadow:0 8px 28px rgba(0,0,0,.06);height:100%}
 .stat-card .num{font-size:1.7rem;font-weight:900}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* توافق جميع الأجهزة وأنظمة التشغيل والمقاسات */
+img,video,iframe{max-width:100%;height:auto}
+.table-responsive,table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea,button{font-size:16px} /* يمنع تكبير iOS التلقائي */
+.icon-btn,.btn,.pill,.nav-link{min-height:44px;display:inline-flex;align-items:center}
+.container{width:100%}
+@media(max-width:575.98px){
+ body{font-size:15px}.hero{padding:2.5rem 0 5rem}.hero h1{font-size:2.2rem}
+ .shoe-stage{min-height:240px}.search-wrap{order:2;max-width:none!important;flex-basis:100%}
+ .logo{font-size:1.25rem}.main-nav{gap:.6rem!important;overflow-x:auto;flex-wrap:nowrap!important;padding-bottom:.3rem;scrollbar-width:none}
+ .main-nav .nav-link{white-space:nowrap}.p-card img{height:170px}
+ .admin-side{min-height:auto}.stat-card{padding:.9rem}.wa-float{width:50px;height:50px;font-size:1.4rem}
+ footer.site{padding:2.2rem 0 1rem}.toolbar{top:0}
+}
+@media(min-width:576px) and (max-width:991.98px){.hero h1{font-size:3.2rem}.p-card img{height:190px}}
+@media(min-width:1400px){.container{max-width:1320px}}
+@media(hover:none){.p-card:hover,.col-card:hover img{transform:none}}
