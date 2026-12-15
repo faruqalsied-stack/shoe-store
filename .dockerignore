@@ -1,0 +1,4 @@
+data/*.sqlite
+data/installed.lock
+config.local.php
+*.zip

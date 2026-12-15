@@ -1,0 +1,12 @@
+# روابط نظيفة — الروابط المباشرة .php تعمل أيضاً كبديل
+RewriteEngine On
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^product/([a-z0-9-]+)/?$ product.php?slug=$1 [L,QSA]
+RewriteRule ^(products|brands|cart|checkout|track|account|wishlist|about)/?$ $1.php [L,QSA]
+RewriteRule ^admin/?$ admin/index.php [L]
+RewriteRule ^admin/([a-z-]+)/?$ admin/$1.php [L,QSA]
+RewriteRule ^control/?$ control/index.php [L]
+RewriteRule ^control/([a-z-]+)/?$ control/$1.php [L,QSA]
+# حماية
+<FilesMatch "^(config\.local\.php|schema\.sql)$">Require all denied</FilesMatch>
+Options -Indexes

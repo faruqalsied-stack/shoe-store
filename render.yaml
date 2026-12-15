@@ -1,0 +1,12 @@
+# نشر تجريبي مجاني على Render — Blueprint
+services:
+  - type: web
+    name: shoe-store-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DEMO_MODE
+        value: "1"
+      # للإنتاج الحقيقي: أضف DB_HOST/DB_NAME/DB_USER/DB_PASS لقاعدة MySQL خارجية
+      # واحذف DEMO_MODE أو اجعله 0 ثم شغّل install.php
