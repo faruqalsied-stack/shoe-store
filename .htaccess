@@ -12,3 +12,6 @@ RewriteRule ^control/([a-z-]+)/?$ control/$1.php [L,QSA]
 Require all denied
 </FilesMatch>
 Options -Indexes
+
+DirectorySlash Off
+
